@@ -14,8 +14,8 @@ export default function App() {
   const currentCompany = profileData.experience[0]?.company ?? ""
 
   return (
-    <main className="min-h-screen bg-[var(--bg)] text-[var(--fg)] px-4 sm:px-8 py-8 sm:py-12">
-      <div className="w-full max-w-[1060px] mx-auto border-x border-[var(--border)]">
+    <main className="min-h-screen bg-(--bg) text-(--fg) px-4 sm:px-8 py-8 sm:py-12">
+      <div className="w-full max-w-265 mx-auto border-x border-(--border)">
         <ProfileHeader
           name={profileData.name}
           whoami={profileData.whoami}
@@ -30,7 +30,7 @@ export default function App() {
 
         <section
           aria-label="Experience and VS Code extensions"
-          className="frame-node border-t border-[var(--border)] grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border)]"
+          className="frame-node border-t border-(--border) grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-(--border)"
         >
           <ExperienceSection experience={profileData.experience} />
           <ExtensionsSection extensions={profileData.vsCodeExtensions} />

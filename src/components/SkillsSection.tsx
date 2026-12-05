@@ -58,25 +58,25 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
   return (
     <section
       aria-label="Skills"
-      className="frame-node border-t border-[var(--border)]"
+      className="frame-node border-t border-(--border)"
     >
-      <div className="px-6 sm:px-10 py-4 border-b border-[var(--border)]">
-        <h2 className="font-mono-code text-xs text-[var(--fg-muted)]">
+      <div className="px-6 sm:px-10 py-4 border-b border-(--border)">
+        <h2 className="font-mono-code text-xs text-(--fg-muted)">
           Skills
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--border)]">
+      <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-(--border)">
         {columns.map((column) => (
           <div key={column.label} className="p-6 sm:p-8 flex flex-col gap-4">
-            <span className="font-mono-code text-xs text-[var(--fg-muted)]">
+            <span className="font-mono-code text-xs text-(--fg-muted)">
               {column.label}
             </span>
             <ul className="flex flex-wrap gap-1.5">
               {column.items.map((skill) => (
                 <li
                   key={skill}
-                  className="font-mono-code text-xs text-[var(--fg-secondary)] bg-[var(--surface)] border border-[var(--border)] px-2.5 py-1 rounded-none"
+                  className="font-mono-code text-xs text-(--fg-secondary) bg-(--surface) border border-(--border) px-2.5 py-1 rounded-none"
                 >
                   {skill}
                 </li>

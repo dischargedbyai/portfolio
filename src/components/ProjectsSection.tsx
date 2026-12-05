@@ -19,10 +19,10 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
   return (
     <section
       aria-label="Projects"
-      className="frame-node border-t border-[var(--border)]"
+      className="frame-node border-t border-(--border)"
     >
-      <div className="px-6 sm:px-10 py-4 border-b border-[var(--border)]">
-        <h2 className="font-mono-code text-xs text-[var(--fg-muted)]">
+      <div className="px-6 sm:px-10 py-4 border-b border-(--border)">
+        <h2 className="font-mono-code text-xs text-(--fg-muted)">
           Projects
         </h2>
       </div>
@@ -32,31 +32,31 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
           href={featured.links[0]?.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="group block border-b border-[var(--border)] p-6 sm:p-10 bg-[var(--bg)] hover:bg-[var(--surface)] transition-colors"
+          className="group block border-b border-(--border) p-6 sm:p-10 bg-(--bg) hover:bg-(--surface) transition-colors"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
             <div className="lg:col-span-8 flex flex-col gap-3">
               <div className="flex items-center gap-2.5">
-                <span className="font-mono-code text-[11px] text-[var(--accent)]">
+                <span className="font-mono-code text-[11px] text-(--accent)">
                   Featured
                 </span>
-                <span className="text-[var(--fg-muted)]">·</span>
-                <span className="font-mono-code text-xs text-[var(--fg-muted)]">
+                <span className="text-(--fg-muted)">·</span>
+                <span className="font-mono-code text-xs text-(--fg-muted)">
                   {featured.links[0] ? getHostname(featured.links[0].url) : ""}
                 </span>
               </div>
 
-              <h3 className="text-2xl sm:text-[28px] font-semibold tracking-[-0.024em] leading-[1.14] text-[var(--fg)] group-hover:text-white transition-colors">
+              <h3 className="text-2xl sm:text-[28px] font-semibold tracking-[-0.024em] leading-[1.14] text-(--fg) group-hover:text-white transition-colors">
                 {featured.name}
               </h3>
 
-              <p className="text-sm sm:text-[15px] text-[var(--fg-secondary)] leading-relaxed max-w-2xl">
+              <p className="text-sm sm:text-[15px] text-(--fg-secondary) leading-relaxed max-w-2xl">
                 {featured.description}
               </p>
             </div>
 
             <div className="lg:col-span-4 flex flex-col lg:items-end justify-between gap-4">
-              <span className="inline-flex items-center gap-1.5 font-mono-code text-xs text-[var(--fg-secondary)] group-hover:text-[var(--accent)] transition-colors">
+              <span className="inline-flex items-center gap-1.5 font-mono-code text-xs text-(--fg-secondary) group-hover:text-(--accent) transition-colors">
                 <span>Visit project</span>
                 <ArrowUpRightIcon />
               </span>
@@ -65,7 +65,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                 {featured.stack.map((tech) => (
                   <li
                     key={tech}
-                    className="font-mono-code text-[11px] text-[var(--fg-secondary)] border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 rounded-none"
+                    className="font-mono-code text-[11px] text-(--fg-secondary) border border-(--border) bg-(--surface) px-2 py-0.5 rounded-none"
                   >
                     {tech}
                   </li>
@@ -76,7 +76,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
         </a>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[var(--border)]">
+      <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-(--border)">
         {rest.map((project) => {
           const primaryLink = project.links[0]
           return (
@@ -85,21 +85,21 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
               href={primaryLink?.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group p-6 sm:p-8 bg-[var(--bg)] hover:bg-[var(--surface)] transition-colors flex flex-col justify-between gap-6"
+              className="group p-6 sm:p-8 bg-(--bg) hover:bg-(--surface) transition-colors flex flex-col justify-between gap-6"
             >
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono-code text-xs text-[var(--fg-muted)]">
+                  <span className="font-mono-code text-xs text-(--fg-muted)">
                     {primaryLink ? getHostname(primaryLink.url) : ""}
                   </span>
-                  <ArrowUpRightIcon className="w-4 h-4 text-[var(--fg-muted)] group-hover:text-[var(--accent)] transition-colors shrink-0" />
+                  <ArrowUpRightIcon className="w-4 h-4 text-(--fg-muted) group-hover:text-(--accent) transition-colors shrink-0" />
                 </div>
 
-                <h3 className="text-[21px] font-semibold tracking-[-0.022em] leading-[1.19] text-[var(--fg)]">
+                <h3 className="text-[21px] font-semibold tracking-[-0.022em] leading-[1.19] text-(--fg)">
                   {project.name}
                 </h3>
 
-                <p className="text-sm text-[var(--fg-secondary)] leading-relaxed">
+                <p className="text-sm text-(--fg-secondary) leading-relaxed">
                   {project.description}
                 </p>
               </div>
@@ -108,7 +108,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                 {project.stack.map((tech) => (
                   <li
                     key={tech}
-                    className="font-mono-code text-[11px] text-[var(--fg-secondary)] border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 rounded-none"
+                    className="font-mono-code text-[11px] text-(--fg-secondary) border border-(--border) bg-(--surface) px-2 py-0.5 rounded-none"
                   >
                     {tech}
                   </li>
