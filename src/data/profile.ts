@@ -98,50 +98,25 @@ export const profileData: ProfileData = {
   ],
   projects: [
     {
-      name: "CoreDump",
+      name: "Clockedin",
       description:
         "Track coding activity across projects with detailed language breakdowns and daily and weekly time summaries.",
       stack: ["NextJS", "TailwindCSS", "PostgreSQL", "VsCode", "NextAuth"],
-      links: [
-        { name: "Website", url: "https://coredump.vercel.app/" },
-        { name: "Github", url: "https://github.com/unsafe0x0/CoreDump" },
-      ],
+      links: [{ name: "Website", url: "https://clockedin-dev.vercel.app/" }],
     },
     {
       name: "Unexpanse",
       description:
         "Expense tracker for managing all expenses with detailed analytics and breakdowns.",
       stack: ["NextJS", "TailwindCSS", "MongoDB"],
-      links: [
-        { name: "Website", url: "https://unexpanse.vercel.app/" },
-        { name: "Github", url: "https://github.com/unsafe0x0/unexpanse" },
-      ],
+      links: [{ name: "Website", url: "https://unexpanse.vercel.app/" }],
     },
     {
-      name: "Unsafezero",
-      description: "Experimental creative web and one-page micro projects.",
-      stack: ["NextJS", "TailwindCSS", "Required Libraries"],
-      links: [
-        { name: "Website", url: "https://unsafezero.vercel.app/" },
-        { name: "Github", url: "https://github.com/unsafe0x0/Unsafezero" },
-      ],
-    },
-    {
-      name: "Ai SDK",
+      name: "Iconly",
       description:
-        "SDK to easily integrate AI models into your applications with support for multiple providers and models. Easy to use and lightweight.",
-      stack: ["Golang", "AI Providers"],
-      links: [
-        { name: "Docs", url: "https://github.com/unsafe0x0/ai" },
-        { name: "Github", url: "https://github.com/unsafe0x0/ai" },
-      ],
-    },
-    {
-      name: "Heloq",
-      description:
-        "A minimal, fast, type-safe token library with HMAC-SHA512 signing.",
-      stack: ["TypeScript"],
-      links: [{ name: "Github", url: "https://github.com/unsafe0x0/heloq" }],
+        "Browse, inspect, and download original developer SVG icons with automatic dark and light theme adaptation.",
+      stack: ["Angular", "TypeScript", "TailwindCSS", "SVG"],
+      links: [{ name: "Website", url: "https://iconly-dev.vercel.app/" }],
     },
   ],
   vsCodeExtensions: [
@@ -153,20 +128,27 @@ export const profileData: ProfileData = {
           name: "Marketplace",
           url: "https://marketplace.visualstudio.com/items?itemName=Unsafezero.unsafe-dark",
         },
-        { name: "Github", url: "https://github.com/unsafe0x0/UnsafeDark" },
       ],
     },
     {
-      name: "CoreDump",
-      description: "VS Code extension companion for the CoreDump tracking project.",
+      name: "ClockedIn Time Tracker",
+      description:
+        "Track your coding time, maintain daily streaks, and compete on global developer leaderboards directly from VS Code.",
       links: [
         {
           name: "Marketplace",
-          url: "https://marketplace.visualstudio.com/items?itemName=Unsafezero.CoreDump",
+          url: "https://marketplace.visualstudio.com/items?itemName=Unsafezero.clockedin",
         },
+      ],
+    },
+    {
+      name: "PDF & Word Viewer",
+      description:
+        "Fast, lightweight, and offline viewer for PDF and Word (.docx) documents in VS Code.",
+      links: [
         {
-          name: "Github",
-          url: "https://github.com/unsafe0x0/CoreDump-extension",
+          name: "Marketplace",
+          url: "https://marketplace.visualstudio.com/items?itemName=Unsafezero.pdfword",
         },
       ],
     },
