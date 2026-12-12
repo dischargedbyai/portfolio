@@ -1,6 +1,5 @@
 import { useState } from "react"
 import type { SocialLink } from "../data/profile"
-import { ArrowUpRightIcon, CheckIcon, CopyIcon } from "./Icons"
 
 interface ContactSectionProps {
   email: string
@@ -22,54 +21,43 @@ export function ContactSection({ email, socialLinks }: ContactSectionProps) {
 
   return (
     <section
+      id="contact"
       aria-label="Contact and links"
-      className="frame-node border-y border-(--border) grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-(--border)"
+      className="animate-fade-up [animation-delay:200ms] motion-reduce:animate-none flex flex-col gap-5"
     >
-      <div className="lg:col-span-5 p-6 sm:p-8 bg-(--surface) flex flex-col justify-between gap-6">
-        <div className="flex flex-col gap-2">
-          <h2 className="font-mono-code text-xs text-(--fg-muted)">
-            Contact
-          </h2>
-          <p className="text-xl font-medium tracking-tight text-(--fg)">
-            Available for engineering work & collaborations.
-          </p>
-        </div>
+      <h2 className="text-base font-semibold tracking-[-0.02em] text-(--fg)">
+        Contact
+      </h2>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <a
-            href={`mailto:${email}`}
-            className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-none bg-(--fg) text-(--bg) font-mono-code text-xs font-medium hover:opacity-90 transition-opacity"
-          >
-            <span>{email}</span>
-            <ArrowUpRightIcon />
-          </a>
+      <p className="text-sm text-(--fg-secondary) leading-relaxed">
+        Available for engineering work and collaborations. Reach me directly at{" "}
+        <a
+          href={`mailto:${email}`}
+          className="text-(--fg) hover:opacity-75 transition-opacity"
+        >
+          {email}
+        </a>{" "}
+        <button
+          type="button"
+          onClick={handleCopyEmail}
+          aria-label="Copy email address"
+          className="font-mono tracking-normal text-xs text-(--fg-muted) hover:text-(--fg) transition-colors cursor-pointer ml-1"
+        >
+          ({copied ? "copied" : "copy"})
+        </button>
+        .
+      </p>
 
-          <button
-            type="button"
-            onClick={handleCopyEmail}
-            aria-label="Copy email address"
-            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-none border border-(--border-strong) text-(--fg-secondary) hover:text-(--fg) hover:bg-(--surface-raised) font-mono-code text-xs transition-colors cursor-pointer"
-          >
-            {copied ? <CheckIcon /> : <CopyIcon />}
-            <span>{copied ? "Copied" : "Copy"}</span>
-          </button>
-        </div>
-      </div>
-
-      <ul className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3">
+      <ul className="pt-1 flex flex-wrap gap-x-5 gap-y-2.5">
         {socialLinks.map((social) => (
-          <li
-            key={social.name}
-            className="border-b border-r border-(--border) -mb-px -mr-px"
-          >
+          <li key={social.name}>
             <a
               href={social.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group h-full px-5 py-4 flex items-center justify-between gap-2 text-sm text-(--fg-secondary) hover:text-(--fg) hover:bg-(--surface) transition-colors"
+              className="text-sm text-(--fg-secondary) hover:text-(--fg) transition-colors"
             >
-              <span>{social.name}</span>
-              <ArrowUpRightIcon className="w-3.5 h-3.5 text-(--fg-muted) group-hover:text-(--accent) transition-colors" />
+              {social.name}
             </a>
           </li>
         ))}

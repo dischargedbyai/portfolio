@@ -7,34 +7,25 @@ import { SkillsSection } from "./components/SkillsSection"
 import { profileData } from "./data/profile"
 
 export default function App() {
-  const githubUrl =
-    profileData.socialLinks.find((link) => link.name === "GitHub")?.url ??
-    "https://github.com/dischargedbyai"
-
-  const currentCompany = profileData.experience[0]?.company ?? ""
-
   return (
-    <main className="min-h-screen bg-(--bg) text-(--fg) px-4 sm:px-8 py-8 sm:py-12">
-      <div className="w-full max-w-265 mx-auto border-x border-(--border)">
+    <main
+      id="top"
+      className="min-h-screen bg-(--bg) text-(--fg) px-4 sm:px-6 pt-8 pb-16 sm:pt-12 sm:pb-20"
+    >
+      <div className="mx-auto w-full max-w-170 flex flex-col gap-12 sm:gap-14">
         <ProfileHeader
           name={profileData.name}
           whoami={profileData.whoami}
           about={profileData.about}
           imageUrl={profileData.imageUrl}
           email={profileData.email}
-          githubUrl={githubUrl}
-          currentCompany={currentCompany}
         />
 
         <ProjectsSection projects={profileData.projects} />
 
-        <section
-          aria-label="Experience and VS Code extensions"
-          className="frame-node border-t border-(--border) grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-(--border)"
-        >
-          <ExperienceSection experience={profileData.experience} />
-          <ExtensionsSection extensions={profileData.vsCodeExtensions} />
-        </section>
+        <ExtensionsSection extensions={profileData.vsCodeExtensions} />
+
+        <ExperienceSection experience={profileData.experience} />
 
         <SkillsSection skills={profileData.skills} />
 

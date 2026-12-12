@@ -1,83 +1,22 @@
 import type { Project } from "../data/profile"
-import { ArrowUpRightIcon } from "./Icons"
 
 interface ProjectsSectionProps {
   projects: Project[]
 }
 
-function getHostname(url: string): string {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "")
-  } catch {
-    return url
-  }
-}
-
 export function ProjectsSection({ projects }: ProjectsSectionProps) {
-  const [featured, ...rest] = projects
-
   return (
     <section
+      id="projects"
       aria-label="Projects"
-      className="frame-node border-t border-(--border)"
+      className="animate-fade-up [animation-delay:50ms] motion-reduce:animate-none flex flex-col gap-6"
     >
-      <div className="px-6 sm:px-10 py-4 border-b border-(--border)">
-        <h2 className="font-mono-code text-xs text-(--fg-muted)">
-          Projects
-        </h2>
-      </div>
+      <h2 className="text-base font-semibold tracking-[-0.02em] text-(--fg)">
+        Projects
+      </h2>
 
-      {featured && (
-        <a
-          href={featured.links[0]?.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group block border-b border-(--border) p-6 sm:p-10 bg-(--bg) hover:bg-(--surface) transition-colors"
-        >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-            <div className="lg:col-span-8 flex flex-col gap-3">
-              <div className="flex items-center gap-2.5">
-                <span className="font-mono-code text-[11px] text-(--accent)">
-                  Featured
-                </span>
-                <span className="text-(--fg-muted)">·</span>
-                <span className="font-mono-code text-xs text-(--fg-muted)">
-                  {featured.links[0] ? getHostname(featured.links[0].url) : ""}
-                </span>
-              </div>
-
-              <h3 className="text-2xl sm:text-[28px] font-semibold tracking-[-0.024em] leading-[1.14] text-(--fg) group-hover:text-white transition-colors">
-                {featured.name}
-              </h3>
-
-              <p className="text-sm sm:text-[15px] text-(--fg-secondary) leading-relaxed max-w-2xl">
-                {featured.description}
-              </p>
-            </div>
-
-            <div className="lg:col-span-4 flex flex-col lg:items-end justify-between gap-4">
-              <span className="inline-flex items-center gap-1.5 font-mono-code text-xs text-(--fg-secondary) group-hover:text-(--accent) transition-colors">
-                <span>Visit project</span>
-                <ArrowUpRightIcon />
-              </span>
-
-              <ul className="flex flex-wrap lg:justify-end gap-1.5">
-                {featured.stack.map((tech) => (
-                  <li
-                    key={tech}
-                    className="font-mono-code text-[11px] text-(--fg-secondary) border border-(--border) bg-(--surface) px-2 py-0.5 rounded-none"
-                  >
-                    {tech}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </a>
-      )}
-
-      <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-(--border)">
-        {rest.map((project) => {
+      <div className="flex flex-col gap-8">
+        {projects.map((project) => {
           const primaryLink = project.links[0]
           return (
             <a
@@ -85,30 +24,21 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
               href={primaryLink?.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group p-6 sm:p-8 bg-(--bg) hover:bg-(--surface) transition-colors flex flex-col justify-between gap-6"
+              className="group flex flex-col gap-2"
             >
-              <div className="flex flex-col gap-3">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono-code text-xs text-(--fg-muted)">
-                    {primaryLink ? getHostname(primaryLink.url) : ""}
-                  </span>
-                  <ArrowUpRightIcon className="w-4 h-4 text-(--fg-muted) group-hover:text-(--accent) transition-colors shrink-0" />
-                </div>
+              <h3 className="text-[15px] font-medium tracking-[-0.015em] text-(--fg) group-hover:text-white transition-colors">
+                {project.name}
+              </h3>
 
-                <h3 className="text-[21px] font-semibold tracking-[-0.022em] leading-[1.19] text-(--fg)">
-                  {project.name}
-                </h3>
+              <p className="text-sm text-(--fg-secondary) leading-relaxed">
+                {project.description}
+              </p>
 
-                <p className="text-sm text-(--fg-secondary) leading-relaxed">
-                  {project.description}
-                </p>
-              </div>
-
-              <ul className="flex flex-wrap gap-1.5">
+              <ul className="pt-1 flex flex-wrap gap-1.5">
                 {project.stack.map((tech) => (
                   <li
                     key={tech}
-                    className="font-mono-code text-[11px] text-(--fg-secondary) border border-(--border) bg-(--surface) px-2 py-0.5 rounded-none"
+                    className="font-mono tracking-normal text-[11px] text-(--fg-secondary) bg-(--surface) border border-(--border) px-2.5 py-0.5 rounded-md"
                   >
                     {tech}
                   </li>

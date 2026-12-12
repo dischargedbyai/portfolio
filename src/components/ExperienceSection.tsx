@@ -6,33 +6,36 @@ interface ExperienceSectionProps {
 
 export function ExperienceSection({ experience }: ExperienceSectionProps) {
   return (
-    <div className="lg:col-span-5 flex flex-col">
-      <div className="px-6 sm:px-8 py-4 border-b border-(--border)">
-        <h2 className="font-mono-code text-xs text-(--fg-muted)">
-          Experience
-        </h2>
-      </div>
+    <section
+      id="experience"
+      aria-label="Experience"
+      className="animate-fade-up [animation-delay:140ms] motion-reduce:animate-none flex flex-col gap-6"
+    >
+      <h2 className="text-base font-semibold tracking-[-0.02em] text-(--fg)">
+        Experience
+      </h2>
 
-      <ol className="flex-1 divide-y divide-(--border)">
+      <ol className="flex flex-col gap-5">
         {experience.map((exp) => (
           <li
             key={`${exp.company}-${exp.role}`}
-            className="px-6 sm:px-8 py-6 flex flex-col gap-2"
+            className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4"
           >
-            <span className="font-mono-code text-xs text-(--fg-muted) tabular-nums">
+            <div className="flex flex-wrap items-baseline gap-x-2">
+              <span className="text-[15px] font-medium tracking-[-0.015em] text-(--fg)">
+                {exp.role}
+              </span>
+              <span className="text-sm text-(--fg-secondary)">
+                at {exp.company}
+              </span>
+            </div>
+
+            <span className="font-mono tracking-normal text-xs text-(--fg-muted) tabular-nums shrink-0">
               {exp.period}
-            </span>
-
-            <span className="text-base font-medium tracking-[-0.015em] text-(--fg)">
-              {exp.role}
-            </span>
-
-            <span className="text-sm text-(--fg-secondary)">
-              {exp.company}
             </span>
           </li>
         ))}
       </ol>
-    </div>
+    </section>
   )
 }

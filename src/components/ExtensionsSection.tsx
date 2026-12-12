@@ -1,5 +1,4 @@
 import type { Extension } from "../data/profile"
-import { ArrowUpRightIcon } from "./Icons"
 
 interface ExtensionsSectionProps {
   extensions: Extension[]
@@ -7,14 +6,16 @@ interface ExtensionsSectionProps {
 
 export function ExtensionsSection({ extensions }: ExtensionsSectionProps) {
   return (
-    <div className="lg:col-span-7 flex flex-col">
-      <div className="px-6 sm:px-8 py-4 border-b border-(--border)">
-        <h2 className="font-mono-code text-xs text-(--fg-muted)">
-          VS Code Extensions
-        </h2>
-      </div>
+    <section
+      id="extensions"
+      aria-label="VS Code Extensions"
+      className="animate-fade-up [animation-delay:100ms] motion-reduce:animate-none flex flex-col gap-6"
+    >
+      <h2 className="text-base font-semibold tracking-[-0.02em] text-(--fg)">
+        VS Code Extensions
+      </h2>
 
-      <div className="flex-1 divide-y divide-(--border)">
+      <div className="flex flex-col gap-7">
         {extensions.map((ext) => {
           const primaryLink = ext.links[0]
           return (
@@ -23,17 +24,11 @@ export function ExtensionsSection({ extensions }: ExtensionsSectionProps) {
               href={primaryLink?.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group block px-6 sm:px-8 py-5 hover:bg-(--surface) transition-colors"
+              className="group flex flex-col gap-1.5"
             >
-              <div className="flex items-center justify-between gap-4 mb-1.5">
-                <h3 className="text-base font-medium tracking-[-0.015em] text-(--fg)">
-                  {ext.name}
-                </h3>
-                <span className="inline-flex items-center gap-1 font-mono-code text-xs text-(--fg-muted) group-hover:text-(--accent) transition-colors shrink-0">
-                  <span>{primaryLink?.name ?? "Marketplace"}</span>
-                  <ArrowUpRightIcon />
-                </span>
-              </div>
+              <h3 className="text-[15px] font-medium tracking-[-0.015em] text-(--fg) group-hover:text-white transition-colors">
+                {ext.name}
+              </h3>
 
               <p className="text-sm text-(--fg-secondary) leading-relaxed">
                 {ext.description}
@@ -42,6 +37,6 @@ export function ExtensionsSection({ extensions }: ExtensionsSectionProps) {
           )
         })}
       </div>
-    </div>
+    </section>
   )
 }
