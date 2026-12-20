@@ -12,7 +12,7 @@ export default function App() {
       id="top"
       className="min-h-screen bg-(--bg) text-(--fg) px-4 sm:px-6 pt-8 pb-16 sm:pt-12 sm:pb-20"
     >
-      <div className="mx-auto w-full max-w-170 flex flex-col gap-12 sm:gap-14">
+      <div className="mx-auto w-full max-w-3xl flex flex-col gap-12">
         <ProfileHeader
           name={profileData.name}
           whoami={profileData.whoami}

@@ -7,9 +7,9 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
     <section
       id="skills"
       aria-label="Skills"
-      className="animate-fade-up [animation-delay:170ms] motion-reduce:animate-none flex flex-col gap-5"
+      className="animate-fade-up [animation-delay:150ms] motion-reduce:animate-none flex flex-col gap-4"
     >
-      <h2 className="text-base font-semibold tracking-[-0.02em] text-(--fg)">
+      <h2 className="text-lg font-semibold tracking-tight text-(--fg)">
         Skills
       </h2>
 
@@ -17,7 +17,7 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
         {skills.map((skill) => (
           <li
             key={skill}
-            className="font-mono tracking-normal text-xs text-(--fg-secondary) bg-(--surface) border border-(--border) px-2.5 py-1 rounded-md"
+            className="text-[13px] text-neutral-200 hover:text-white bg-white/8 hover:bg-white/12 border border-(--border) px-3 py-1.5 rounded-md transition-colors"
           >
             {skill}
           </li>

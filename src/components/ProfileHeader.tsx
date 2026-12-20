@@ -14,32 +14,32 @@ export function ProfileHeader({
   email,
 }: ProfileHeaderProps) {
   return (
-    <header className="animate-fade-up motion-reduce:animate-none flex flex-col gap-7">
+    <header className="animate-fade-up motion-reduce:animate-none flex flex-col gap-6">
       <div className="flex items-center gap-4">
         <img
           src={imageUrl}
           alt={name}
-          width={48}
-          height={48}
-          className="w-12 h-12 rounded-md object-cover border border-(--border) brightness-90 shrink-0 block"
+          width={56}
+          height={56}
+          className="w-14 h-14 rounded-md object-cover border border-(--border) shrink-0 block"
         />
 
-        <div className="flex flex-col gap-0.5">
-          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-(--fg) leading-tight">
+        <div className="flex flex-col gap-1">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-(--fg) leading-tight">
             {name}
           </h1>
           <p className="text-sm text-(--fg-secondary)">{whoami}</p>
         </div>
       </div>
 
-      <p className="text-[15px] sm:text-base text-(--fg-secondary) leading-[1.72] tracking-[-0.012em]">
+      <p className="text-[15px] sm:text-base text-(--fg-secondary) leading-[1.75]">
         {about}
       </p>
 
       <div>
         <a
           href={`mailto:${email}`}
-          className="inline-flex items-center h-9 px-4 rounded-md bg-white text-black text-xs font-medium hover:opacity-90 active:translate-y-px transition-all"
+          className="inline-flex items-center justify-center h-9 px-4 rounded-md bg-white text-black text-sm font-medium hover:opacity-90 active:translate-y-px transition-all"
         >
           Get in touch
         </a>

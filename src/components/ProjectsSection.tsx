@@ -9,13 +9,13 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
     <section
       id="projects"
       aria-label="Projects"
-      className="animate-fade-up [animation-delay:50ms] motion-reduce:animate-none flex flex-col gap-6"
+      className="animate-fade-up [animation-delay:40ms] motion-reduce:animate-none flex flex-col gap-4"
     >
-      <h2 className="text-base font-semibold tracking-[-0.02em] text-(--fg)">
+      <h2 className="text-lg font-semibold tracking-tight text-(--fg)">
         Projects
       </h2>
 
-      <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-3">
         {projects.map((project) => {
           const primaryLink = project.links[0]
           return (
@@ -24,21 +24,21 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
               href={primaryLink?.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col gap-2"
+              className="group -mx-3.5 px-3.5 py-3.5 rounded-lg hover:bg-(--surface) transition-colors flex flex-col gap-2.5"
             >
-              <h3 className="text-[15px] font-medium tracking-[-0.015em] text-(--fg) group-hover:text-white transition-colors">
+              <h3 className="text-base font-medium text-(--fg) group-hover:text-(--accent) transition-colors">
                 {project.name}
               </h3>
 
-              <p className="text-sm text-(--fg-secondary) leading-relaxed">
+              <p className="text-sm sm:text-[15px] text-(--fg-secondary) leading-relaxed">
                 {project.description}
               </p>
 
-              <ul className="pt-1 flex flex-wrap gap-1.5">
+              <ul className="pt-0.5 flex flex-wrap gap-2">
                 {project.stack.map((tech) => (
                   <li
                     key={tech}
-                    className="font-mono tracking-normal text-[11px] text-(--fg-secondary) bg-(--surface) border border-(--border) px-2.5 py-0.5 rounded-md"
+                    className="text-xs text-neutral-200 bg-white/8 group-hover:bg-white/12 border border-(--border) px-2.5 py-1 rounded-md transition-colors"
                   >
                     {tech}
                   </li>
