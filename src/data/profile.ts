@@ -96,8 +96,15 @@ export const profileData: ProfileData = {
       name: "Iconly",
       description:
         "Browse, inspect, and download original developer SVG icons with automatic dark and light theme adaptation.",
-      stack: ["Angular", "TypeScript", "Tailwind CSS", "SVG"],
+      stack: ["Angular", "TypeScript", "Tailwind CSS"],
       links: [{ name: "Website", url: "https://iconly-dev.vercel.app/" }],
+    },
+    {
+      name: "MoggKit",
+      description:
+        "Generate deterministic pixelated SVG and PNG avatars from a single URL with customizable palettes, sizes, and styles.",
+      stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+      links: [{ name: "Website", url: "https://moggkit.vercel.app/" }],
     },
   ],
   vsCodeExtensions: [
@@ -138,12 +145,12 @@ export const profileData: ProfileData = {
     {
       company: "programmers.ai",
       role: "Software Engineer",
-      period: "Sep 2026 — Present",
+      period: "Sep 2026 - Present",
     },
     {
       company: "programmers.ai",
       role: "Software Engineer Intern",
-      period: "Jan 2026 — Aug 2026",
+      period: "Jan 2026 - Aug 2026",
     },
   ],
 }
