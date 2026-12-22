@@ -122,7 +122,7 @@ export const profileData: ProfileData = {
         "100% offline Android toolkit for PDFs, images, and documents with compression, merging, signing, format conversion, and zero network permissions.",
       stack: ["Kotlin", "Jetpack Compose", "PDFBox"],
       downloadUrl:
-        "https://github.com/dischargedbyai/KagazKit/releases/latest/download/kagazkit.apk",
+        "https://github.com/dischargedbyai/android-releases/raw/main/apks/kagazkit.apk",
     },
     {
       name: "FeedCut",
@@ -130,7 +130,7 @@ export const profileData: ProfileData = {
         "Native Android app built to stop doomscrolling and help you stay focused.",
       stack: ["Kotlin", "Jetpack Compose", "Android"],
       downloadUrl:
-        "https://github.com/dischargedbyai/FeedCut/releases/latest/download/feedcut.apk",
+        "https://github.com/dischargedbyai/android-releases/raw/main/apks/feedcut.apk",
     },
     {
       name: "Unexpanse",
@@ -138,7 +138,7 @@ export const profileData: ProfileData = {
         "100% offline personal expense, income, and budget tracker for Android with analytics charts, CSV import/export, and zero network access.",
       stack: ["Kotlin", "Jetpack Compose", "Room"],
       downloadUrl:
-        "https://github.com/dischargedbyai/unexpanse-apk/releases/latest/download/unexpanse.apk",
+        "https://github.com/dischargedbyai/android-releases/raw/main/apks/unexpanse.apk",
     },
     {
       name: "Roll35",
@@ -146,7 +146,7 @@ export const profileData: ProfileData = {
         "Offline 35mm film camera for Android with real-time GPU film emulation across 8 film stocks, manual exposure controls, and contact sheet exports.",
       stack: ["Kotlin", "Jetpack Compose", "CameraX", "AGSL"],
       downloadUrl:
-        "https://github.com/dischargedbyai/Roll35/releases/latest/download/roll35.apk",
+        "https://github.com/dischargedbyai/android-releases/raw/main/apks/roll35.apk",
     },
   ],
   vsCodeExtensions: [
