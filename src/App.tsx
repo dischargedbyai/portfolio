@@ -1,3 +1,4 @@
+import { AndroidAppsSection } from "./components/AndroidAppsSection"
 import { ContactSection } from "./components/ContactSection"
 import { ExperienceSection } from "./components/ExperienceSection"
 import { ExtensionsSection } from "./components/ExtensionsSection"
@@ -22,6 +23,8 @@ export default function App() {
         />
 
         <ProjectsSection projects={profileData.projects} />
+
+        <AndroidAppsSection apps={profileData.androidApps} />
 
         <ExtensionsSection extensions={profileData.vsCodeExtensions} />
 

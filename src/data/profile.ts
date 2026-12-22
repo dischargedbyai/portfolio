@@ -15,6 +15,13 @@ export interface Project {
   links: ProjectLink[]
 }
 
+export interface AndroidApp {
+  name: string
+  description: string
+  stack: string[]
+  downloadUrl: string
+}
+
 export interface Extension {
   name: string
   description: string
@@ -36,6 +43,7 @@ export interface ProfileData {
   skills: string[]
   socialLinks: SocialLink[]
   projects: Project[]
+  androidApps: AndroidApp[]
   vsCodeExtensions: Extension[]
   experience: Experience[]
 }
@@ -46,7 +54,7 @@ export const profileData: ProfileData = {
   email: "unsafezero@gmail.com",
   imageUrl: "https://avatars.githubusercontent.com/u/328284885?v=4",
   about:
-    "Hey there! I'm Priyanshu aka Unsafezero, a Software Engineer skilled at building things and learning new technologies. I specialize in full stack development using TypeScript, Next.js, Node.js, Express, MongoDB, and PostgreSQL.",
+    "Hi, I'm Priyanshu. I love building things that work cleanly and efficiently, always learning new things, and pushing myself to evolve with every project I ship.",
   skills: [
     "TypeScript",
     "React",
@@ -105,6 +113,40 @@ export const profileData: ProfileData = {
         "Generate deterministic pixelated SVG and PNG avatars from a single URL with customizable palettes, sizes, and styles.",
       stack: ["Next.js", "TypeScript", "Tailwind CSS"],
       links: [{ name: "Website", url: "https://moggkit.vercel.app/" }],
+    },
+  ],
+  androidApps: [
+    {
+      name: "KagazKit",
+      description:
+        "100% offline Android toolkit for PDFs, images, and documents with compression, merging, signing, format conversion, and zero network permissions.",
+      stack: ["Kotlin", "Jetpack Compose", "PDFBox"],
+      downloadUrl:
+        "https://github.com/dischargedbyai/KagazKit/releases/latest/download/kagazkit.apk",
+    },
+    {
+      name: "FeedCut",
+      description:
+        "Native Android app built to stop doomscrolling and help you stay focused.",
+      stack: ["Kotlin", "Jetpack Compose", "Android"],
+      downloadUrl:
+        "https://github.com/dischargedbyai/FeedCut/releases/latest/download/feedcut.apk",
+    },
+    {
+      name: "Unexpanse",
+      description:
+        "100% offline personal expense, income, and budget tracker for Android with analytics charts, CSV import/export, and zero network access.",
+      stack: ["Kotlin", "Jetpack Compose", "Room"],
+      downloadUrl:
+        "https://github.com/dischargedbyai/unexpanse-apk/releases/latest/download/unexpanse.apk",
+    },
+    {
+      name: "Roll35",
+      description:
+        "Offline 35mm film camera for Android with real-time GPU film emulation across 8 film stocks, manual exposure controls, and contact sheet exports.",
+      stack: ["Kotlin", "Jetpack Compose", "CameraX", "AGSL"],
+      downloadUrl:
+        "https://github.com/dischargedbyai/Roll35/releases/latest/download/roll35.apk",
     },
   ],
   vsCodeExtensions: [
