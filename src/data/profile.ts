@@ -148,6 +148,22 @@ export const profileData: ProfileData = {
       downloadUrl:
         "https://github.com/dischargedbyai/android-releases/raw/main/apks/roll35.apk",
     },
+    {
+      name: "Strip",
+      description:
+        "Offline-first Android multi-slide carousel maker with a continuous canvas, non-destructive layering, color adjustments, and tile-by-tile export.",
+      stack: ["Kotlin", "Jetpack Compose", "Room", "DataStore"],
+      downloadUrl:
+        "https://github.com/dischargedbyai/android-releases/raw/main/apks/strip.apk",
+    },
+    {
+      name: "WakeLog",
+      description:
+        "100% offline Android permission and background wakeup inspector with quiet-hours usage audits, sensitive permission checks, and zero network access.",
+      stack: ["Kotlin", "Jetpack Compose", "Room", "WorkManager"],
+      downloadUrl:
+        "https://github.com/dischargedbyai/android-releases/raw/main/apks/wakelog.apk",
+    },
   ],
   vsCodeExtensions: [
     {
