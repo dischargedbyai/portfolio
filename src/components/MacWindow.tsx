@@ -126,7 +126,7 @@ export const MacWindow = memo(function MacWindow({
       } ${
         isActive
           ? "border-(--mac-border-strong)"
-          : "border-(--mac-separator) opacity-95"
+          : "border-(--mac-separator)"
       }`}
     >
       {/* Title Bar */}

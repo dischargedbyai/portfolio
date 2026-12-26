@@ -408,7 +408,9 @@ export default function App() {
       {/* Mobile Home Screen App Grid (Dock is hidden on mobile) */}
       <div
         aria-label="Desktop apps"
-        className="md:hidden relative z-10 h-full overflow-y-auto pt-12 pb-8 px-4"
+        className={`md:hidden relative z-10 h-full overflow-y-auto pt-12 pb-8 px-4 transition-opacity duration-200 ${
+          activeWindow ? "opacity-20 pointer-events-none" : "opacity-100"
+        }`}
       >
         <div className="grid grid-cols-4 gap-x-3 gap-y-5 max-w-sm mx-auto">
           {DOCK_ORDER.map((id) => {

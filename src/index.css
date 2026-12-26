@@ -25,10 +25,10 @@
   --mac-label-strong: #ffffff;
   --mac-secondary-label: rgba(255, 255, 255, 0.58);
   --mac-tertiary-label: rgba(255, 255, 255, 0.38);
-  --mac-window-bg: rgba(30, 30, 30, 0.78);
-  --mac-menubar-bg: rgba(24, 24, 24, 0.58);
-  --mac-dock-bg: rgba(32, 32, 32, 0.56);
-  --mac-menu-bg: rgba(40, 40, 40, 0.86);
+  --mac-window-bg: rgba(24, 24, 27, 0.94);
+  --mac-menubar-bg: rgba(20, 20, 22, 0.84);
+  --mac-dock-bg: rgba(26, 26, 28, 0.82);
+  --mac-menu-bg: rgba(32, 32, 35, 0.95);
   --mac-control-bg: rgba(255, 255, 255, 0.08);
   --mac-control-hover: rgba(255, 255, 255, 0.15);
   --mac-separator: rgba(255, 255, 255, 0.12);
@@ -48,10 +48,10 @@
   --mac-label-strong: #1d1d1f;
   --mac-secondary-label: rgba(0, 0, 0, 0.58);
   --mac-tertiary-label: rgba(0, 0, 0, 0.4);
-  --mac-window-bg: rgba(246, 246, 246, 0.8);
-  --mac-menubar-bg: rgba(246, 246, 246, 0.66);
-  --mac-dock-bg: rgba(246, 246, 246, 0.54);
-  --mac-menu-bg: rgba(246, 246, 246, 0.88);
+  --mac-window-bg: rgba(246, 246, 248, 0.94);
+  --mac-menubar-bg: rgba(246, 246, 248, 0.86);
+  --mac-dock-bg: rgba(246, 246, 248, 0.82);
+  --mac-menu-bg: rgba(246, 246, 248, 0.95);
   --mac-control-bg: rgba(0, 0, 0, 0.05);
   --mac-control-hover: rgba(0, 0, 0, 0.1);
   --mac-separator: rgba(0, 0, 0, 0.1);
@@ -89,24 +89,24 @@
 
 .mac-glass {
   background-color: var(--mac-window-bg);
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(10px) saturate(115%);
+  backdrop-filter: blur(10px) saturate(115%);
 }
 
 .mac-glass-bar {
   background-color: var(--mac-menubar-bg);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(10px) saturate(115%);
+  backdrop-filter: blur(10px) saturate(115%);
 }
 
 .mac-glass-dock {
   background-color: var(--mac-dock-bg);
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  backdrop-filter: blur(12px) saturate(120%);
 }
 
 .mac-glass-menu {
   background-color: var(--mac-menu-bg);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  backdrop-filter: blur(12px) saturate(120%);
 }
