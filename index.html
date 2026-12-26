@@ -1,21 +1,28 @@
 <!doctype html>
-<html lang="en" class="dark scroll-smooth bg-(--bg) text-(--fg) antialiased">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#0c131d" />
 
     <title>Priyanshu Chahar | Software Engineer</title>
     <meta
       name="description"
-      content="Priyanshu Chahar (Unsafezero), Software Engineer specializing in full stack development with TypeScript, Next.js, Node.js, Go, and PostgreSQL."
+      content="Priyanshu Chahar (Unsafezero), Software Engineer building full stack web apps, Android apps, and VS Code extensions."
     />
     <meta
       name="keywords"
-      content="Priyanshu Chahar, Unsafezero, dischargedbyai, Software Engineer, Full Stack Developer, TypeScript, Next.js, Node.js, PostgreSQL, Go, VS Code Extensions"
+      content="Priyanshu Chahar, Unsafezero, dischargedbyai, Software Engineer, Full Stack Developer, Android Developer, TypeScript, Next.js, Node.js, Kotlin, Jetpack Compose, Go, PostgreSQL, VS Code Extensions"
     />
     <meta name="author" content="Priyanshu Chahar" />
-    <meta name="robots" content="index, follow" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta
+      name="googlebot"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
 
     <link rel="canonical" href="https://priyanxhu.online/" />
     <link
@@ -30,15 +37,18 @@
     <link rel="manifest" href="/manifest.webmanifest" />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
     <meta property="og:url" content="https://priyanxhu.online/" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Priyanshu Chahar" />
     <meta property="og:title" content="Priyanshu Chahar | Software Engineer" />
     <meta
       property="og:description"
-      content="Software Engineer specializing in full stack development with TypeScript, Next.js, Node.js, Go, and PostgreSQL."
+      content="Software Engineer building full stack web apps, Android apps, and VS Code extensions."
     />
+    <meta property="profile:first_name" content="Priyanshu" />
+    <meta property="profile:last_name" content="Chahar" />
+    <meta property="profile:username" content="unsafezero" />
     <meta
       property="og:image"
       content="https://priyanxhu.online/og-image.png"
@@ -56,21 +66,18 @@
     <meta name="twitter:title" content="Priyanshu Chahar | Software Engineer" />
     <meta
       name="twitter:description"
-      content="Software Engineer specializing in full stack development with TypeScript, Next.js, Go, and Kotlin."
+      content="Software Engineer building full stack web apps, Android apps, and VS Code extensions."
     />
     <meta
       name="twitter:image"
       content="https://priyanxhu.online/og-image.png"
     />
-    <meta name="twitter:image:type" content="image/png" />
-    <meta name="twitter:image:width" content="1200" />
-    <meta name="twitter:image:height" content="630" />
     <meta name="twitter:image:alt" content="Priyanshu Chahar | Software Engineer" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
@@ -80,14 +87,32 @@
         "@graph": [
           {
             "@type": "WebSite",
+            "@id": "https://priyanxhu.online/#website",
             "name": "Priyanshu Chahar",
             "alternateName": "Unsafezero",
-            "url": "https://priyanxhu.online/"
+            "url": "https://priyanxhu.online/",
+            "publisher": {
+              "@id": "https://priyanxhu.online/#person"
+            }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://priyanxhu.online/#webpage",
+            "url": "https://priyanxhu.online/",
+            "name": "Priyanshu Chahar | Software Engineer",
+            "isPartOf": {
+              "@id": "https://priyanxhu.online/#website"
+            },
+            "mainEntity": {
+              "@id": "https://priyanxhu.online/#person"
+            },
+            "dateModified": "2026-12-26"
           },
           {
             "@type": "Person",
+            "@id": "https://priyanxhu.online/#person",
             "name": "Priyanshu Chahar",
-            "alternateName": "Unsafezero",
+            "alternateName": ["Unsafezero", "dischargedbyai"],
             "url": "https://priyanxhu.online/",
             "image": "https://avatars.githubusercontent.com/u/328284885?v=4",
             "email": "mailto:unsafezero@gmail.com",
@@ -101,7 +126,11 @@
               "React",
               "Next.js",
               "Node.js",
+              "Kotlin",
+              "Jetpack Compose",
+              "Android",
               "Go",
+              "C++",
               "PostgreSQL",
               "MongoDB",
               "Redis",
@@ -116,13 +145,124 @@
               "https://twitter.com/unsafezero",
               "https://youtube.com/@unsafezero"
             ]
+          },
+          {
+            "@type": "ItemList",
+            "name": "Software by Priyanshu Chahar",
+            "itemListElement": [
+              {
+                "@type": "SoftwareApplication",
+                "name": "Clockedin",
+                "applicationCategory": "DeveloperApplication",
+                "operatingSystem": "Web",
+                "url": "https://clockedin-dev.vercel.app/",
+                "description": "Track coding activity across projects with detailed language breakdowns and daily and weekly time summaries.",
+                "author": { "@id": "https://priyanxhu.online/#person" }
+              },
+              {
+                "@type": "SoftwareApplication",
+                "name": "Unexpanse",
+                "applicationCategory": "FinanceApplication",
+                "operatingSystem": "Web, Android",
+                "url": "https://unexpanse.vercel.app/",
+                "description": "Expense tracker for managing all expenses with detailed analytics and breakdowns.",
+                "author": { "@id": "https://priyanxhu.online/#person" }
+              },
+              {
+                "@type": "SoftwareApplication",
+                "name": "Iconly",
+                "applicationCategory": "DeveloperApplication",
+                "operatingSystem": "Web",
+                "url": "https://iconly-dev.vercel.app/",
+                "description": "Browse, inspect, and download original developer SVG icons with automatic dark and light theme adaptation.",
+                "author": { "@id": "https://priyanxhu.online/#person" }
+              },
+              {
+                "@type": "SoftwareApplication",
+                "name": "MoggKit",
+                "applicationCategory": "DeveloperApplication",
+                "operatingSystem": "Web",
+                "url": "https://moggkit.vercel.app/",
+                "description": "Generate deterministic pixelated SVG and PNG avatars from a single URL with customizable palettes, sizes, and styles.",
+                "author": { "@id": "https://priyanxhu.online/#person" }
+              },
+              {
+                "@type": "SoftwareApplication",
+                "name": "KagazKit",
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Android",
+                "downloadUrl": "https://github.com/dischargedbyai/android-releases/raw/main/apks/kagazkit.apk",
+                "description": "100% offline Android toolkit for PDFs, images, and documents with compression, merging, signing, and format conversion.",
+                "author": { "@id": "https://priyanxhu.online/#person" }
+              },
+              {
+                "@type": "SoftwareApplication",
+                "name": "FeedCut",
+                "applicationCategory": "ProductivityApplication",
+                "operatingSystem": "Android",
+                "downloadUrl": "https://github.com/dischargedbyai/android-releases/raw/main/apks/feedcut.apk",
+                "description": "Native Android app built to stop doomscrolling and help you stay focused.",
+                "author": { "@id": "https://priyanxhu.online/#person" }
+              },
+              {
+                "@type": "SoftwareApplication",
+                "name": "Roll35",
+                "applicationCategory": "PhotographyApplication",
+                "operatingSystem": "Android",
+                "downloadUrl": "https://github.com/dischargedbyai/android-releases/raw/main/apks/roll35.apk",
+                "description": "Offline 35mm film camera for Android with real-time GPU film emulation across 8 film stocks.",
+                "author": { "@id": "https://priyanxhu.online/#person" }
+              },
+              {
+                "@type": "SoftwareApplication",
+                "name": "Strip",
+                "applicationCategory": "DesignApplication",
+                "operatingSystem": "Android",
+                "downloadUrl": "https://github.com/dischargedbyai/android-releases/raw/main/apks/strip.apk",
+                "description": "Offline-first Android multi-slide carousel maker with a continuous canvas and tile-by-tile export.",
+                "author": { "@id": "https://priyanxhu.online/#person" }
+              },
+              {
+                "@type": "SoftwareApplication",
+                "name": "WakeLog",
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Android",
+                "downloadUrl": "https://github.com/dischargedbyai/android-releases/raw/main/apks/wakelog.apk",
+                "description": "100% offline Android permission and background wakeup inspector.",
+                "author": { "@id": "https://priyanxhu.online/#person" }
+              }
+            ]
           }
         ]
       }
     </script>
   </head>
-  <body class="m-0 min-h-screen bg-(--bg) text-(--fg) font-sans selection:bg-(--accent)/25 selection:text-(--fg) antialiased">
+  <body class="m-0 min-h-screen bg-[#0c131d] text-white font-sans antialiased">
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:768px;margin:0 auto;padding:32px 16px;font-family:sans-serif;color:#ededed;">
+        <h1>Priyanshu Chahar</h1>
+        <p>Software Engineer at programmers.ai. Hi, I'm Priyanshu. I love building things that work cleanly and efficiently, always learning new things, and pushing myself to evolve with every project I ship.</p>
+        <h2>Projects</h2>
+        <ul>
+          <li><a href="https://clockedin-dev.vercel.app/">Clockedin</a>: Track coding activity across projects with detailed language breakdowns and daily and weekly time summaries.</li>
+          <li><a href="https://unexpanse.vercel.app/">Unexpanse</a>: Expense tracker for managing all expenses with detailed analytics and breakdowns.</li>
+          <li><a href="https://iconly-dev.vercel.app/">Iconly</a>: Browse, inspect, and download original developer SVG icons with automatic dark and light theme adaptation.</li>
+          <li><a href="https://moggkit.vercel.app/">MoggKit</a>: Generate deterministic pixelated SVG and PNG avatars from a single URL.</li>
+        </ul>
+        <h2>Android Apps</h2>
+        <ul>
+          <li><a href="https://github.com/dischargedbyai/android-releases/raw/main/apks/kagazkit.apk">KagazKit</a>: 100% offline Android toolkit for PDFs, images, and documents.</li>
+          <li><a href="https://github.com/dischargedbyai/android-releases/raw/main/apks/feedcut.apk">FeedCut</a>: Native Android app built to stop doomscrolling and help you stay focused.</li>
+          <li><a href="https://github.com/dischargedbyai/android-releases/raw/main/apks/unexpanse.apk">Unexpanse</a>: 100% offline personal expense, income, and budget tracker for Android.</li>
+          <li><a href="https://github.com/dischargedbyai/android-releases/raw/main/apks/roll35.apk">Roll35</a>: Offline 35mm film camera for Android with real-time GPU film emulation.</li>
+          <li><a href="https://github.com/dischargedbyai/android-releases/raw/main/apks/strip.apk">Strip</a>: Offline-first Android multi-slide carousel maker.</li>
+          <li><a href="https://github.com/dischargedbyai/android-releases/raw/main/apks/wakelog.apk">WakeLog</a>: 100% offline Android permission and background wakeup inspector.</li>
+        </ul>
+        <h2>Contact</h2>
+        <p>Email: <a href="mailto:unsafezero@gmail.com">unsafezero@gmail.com</a> | <a href="https://github.com/dischargedbyai">GitHub</a> | <a href="https://linkedin.com/in/priyannxhuu">LinkedIn</a></p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

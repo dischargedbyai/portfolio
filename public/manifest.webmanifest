@@ -1,10 +1,11 @@
 {
   "name": "Priyanshu Chahar | Software Engineer",
   "short_name": "Unsafezero",
+  "description": "Portfolio of Priyanshu Chahar (Unsafezero), Software Engineer building full stack web apps, Android apps, and VS Code extensions.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#0a0a0a",
+  "background_color": "#0f0f0f",
+  "theme_color": "#0f0f0f",
   "icons": [
     {
       "src": "https://avatars.githubusercontent.com/u/328284885?v=4",

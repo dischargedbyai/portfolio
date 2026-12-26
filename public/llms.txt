@@ -1,0 +1,36 @@
+# Priyanshu Chahar (Unsafezero)
+
+> Software Engineer at programmers.ai building full stack web apps, offline-first Kotlin Android apps, and VS Code extensions.
+
+- Website: https://priyanxhu.online/
+- Email: unsafezero@gmail.com
+- GitHub: https://github.com/dischargedbyai
+- LinkedIn: https://linkedin.com/in/priyannxhuu
+- Twitter: https://twitter.com/unsafezero
+
+## Web Projects
+
+- [Clockedin](https://clockedin-dev.vercel.app/): Track coding activity across projects with detailed language breakdowns and daily and weekly time summaries.
+- [Unexpanse](https://unexpanse.vercel.app/): Expense tracker for managing all expenses with detailed analytics and breakdowns.
+- [Iconly](https://iconly-dev.vercel.app/): Browse, inspect, and download original developer SVG icons with automatic dark and light theme adaptation.
+- [MoggKit](https://moggkit.vercel.app/): Generate deterministic pixelated SVG and PNG avatars from a single URL with customizable palettes, sizes, and styles.
+
+## Android Apps (100% Offline, Kotlin + Jetpack Compose)
+
+- [KagazKit](https://github.com/dischargedbyai/android-releases/raw/main/apks/kagazkit.apk): 100% offline Android toolkit for PDFs, images, and documents with compression, merging, signing, and format conversion.
+- [FeedCut](https://github.com/dischargedbyai/android-releases/raw/main/apks/feedcut.apk): Native Android app built to stop doomscrolling and help you stay focused.
+- [Unexpanse](https://github.com/dischargedbyai/android-releases/raw/main/apks/unexpanse.apk): 100% offline personal expense, income, and budget tracker for Android with analytics charts and CSV import/export.
+- [Roll35](https://github.com/dischargedbyai/android-releases/raw/main/apks/roll35.apk): Offline 35mm film camera for Android with real-time GPU film emulation across 8 film stocks, manual exposure controls, and contact sheet exports.
+- [Strip](https://github.com/dischargedbyai/android-releases/raw/main/apks/strip.apk): Offline-first Android multi-slide carousel maker with a continuous canvas, non-destructive layering, and tile-by-tile export.
+- [WakeLog](https://github.com/dischargedbyai/android-releases/raw/main/apks/wakelog.apk): 100% offline Android permission and background wakeup inspector with quiet-hours usage audits and sensitive permission checks.
+
+## VS Code Extensions
+
+- [Unsafe Dark](https://marketplace.visualstudio.com/items?itemName=Unsafezero.unsafe-dark): A matte black dark theme for VS Code.
+- [ClockedIn Time Tracker](https://marketplace.visualstudio.com/items?itemName=Unsafezero.clockedin): Track coding time, maintain daily streaks, and compete on global developer leaderboards directly from VS Code.
+- [PDF & Word Viewer](https://marketplace.visualstudio.com/items?itemName=Unsafezero.pdfword): Fast, lightweight, and offline viewer for PDF and Word (.docx) documents in VS Code.
+
+## Experience
+
+- Software Engineer, programmers.ai (Sep 2026 - Present)
+- Software Engineer Intern, programmers.ai (Jan 2026 - Aug 2026)
