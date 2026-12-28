@@ -77,7 +77,7 @@ export function MacDock({
     <nav
       aria-label="Dock"
       onContextMenu={(e) => e.preventDefault()}
-      className="hidden md:block fixed bottom-3 left-1/2 -translate-x-1/2 z-9998 max-w-[calc(100vw-1rem)]"
+      className="hidden md:block fixed bottom-3 left-1/2 -translate-x-1/2 z-9998 max-w-[calc(100vw-1rem)] mac-no-select"
     >
       <div className="mac-glass-dock border border-(--mac-border-strong) rounded-2xl px-2.5 py-2 shadow-[0_18px_48px_rgba(0,0,0,0.35)] flex items-end gap-2 overflow-x-auto sm:overflow-visible">
         {DOCK_ORDER.map((id) => {

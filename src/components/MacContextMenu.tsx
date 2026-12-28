@@ -59,7 +59,7 @@ export function MacContextMenu({
       role="menu"
       aria-label="Desktop context menu"
       style={{ top: Math.max(34, clampedY), left: Math.max(8, clampedX) }}
-      className="fixed z-9999 mac-glass-menu border border-(--mac-border-strong) rounded-xl p-1.5 w-52 shadow-[0_18px_48px_rgba(0,0,0,0.35)] select-none flex flex-col gap-0.5"
+      className="fixed z-9999 mac-glass-menu border border-(--mac-border-strong) rounded-xl p-1.5 w-52 shadow-[0_18px_48px_rgba(0,0,0,0.35)] mac-no-select flex flex-col gap-0.5"
     >
       <button
         type="button"

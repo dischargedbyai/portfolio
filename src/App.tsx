@@ -375,9 +375,10 @@ export default function App() {
           return
         }
         e.preventDefault()
+        window.getSelection()?.removeAllRanges()
         setContextMenu({ x: e.clientX, y: e.clientY })
       }}
-      className="relative h-dvh w-screen overflow-hidden"
+      className="relative h-dvh w-screen overflow-hidden mac-no-select"
     >
       {/* Resolution-Independent SVG Wallpaper Layer */}
       <img
@@ -408,7 +409,7 @@ export default function App() {
       {/* Mobile Home Screen App Grid (Dock is hidden on mobile) */}
       <div
         aria-label="Desktop apps"
-        className={`md:hidden relative z-10 h-full overflow-y-auto pt-12 pb-8 px-4 transition-opacity duration-200 ${
+        className={`md:hidden relative z-10 h-full overflow-y-auto pt-12 pb-8 px-4 mac-no-select transition-opacity duration-200 ${
           activeWindow ? "opacity-20 pointer-events-none" : "opacity-100"
         }`}
       >
@@ -420,7 +421,7 @@ export default function App() {
                 key={id}
                 type="button"
                 onClick={() => openWindow(id)}
-                className="flex flex-col items-center gap-1.5 active:scale-95 transition-transform cursor-pointer focus:outline-none"
+                className="flex flex-col items-center gap-1.5 active:scale-95 transition-transform cursor-pointer focus:outline-none mac-no-select"
               >
                 <MacAppIcon id={id} className="w-13 h-13" />
                 <span className="text-[11px] font-medium text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] text-center leading-tight">
@@ -434,7 +435,8 @@ export default function App() {
             href={githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-col items-center gap-1.5 active:scale-95 transition-transform"
+            draggable={false}
+            className="flex flex-col items-center gap-1.5 active:scale-95 transition-transform mac-no-select"
           >
             <div className="w-13 h-13 rounded-[22%] bg-linear-to-b from-neutral-700 to-neutral-900 border border-white/15 shadow-[0_4px_12px_rgba(0,0,0,0.35)] flex items-center justify-center text-white">
               <GitHubIcon className="w-6 h-6" />

@@ -135,7 +135,7 @@ export const MacWindow = memo(function MacWindow({
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onDoubleClick={onToggleMaximize}
-        className={`h-10 px-4 flex items-center justify-between border-b border-(--mac-separator) shrink-0 select-none touch-none ${
+        className={`h-10 px-4 flex items-center justify-between border-b border-(--mac-separator) shrink-0 mac-no-select touch-none ${
           isMaximized ? "cursor-default" : "cursor-grab active:cursor-grabbing"
         }`}
       >
@@ -224,7 +224,7 @@ export const MacWindow = memo(function MacWindow({
       </div>
 
       {/* Scrollable Body */}
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 select-text [-webkit-touch-callout:default]">
         {children}
       </div>
     </div>

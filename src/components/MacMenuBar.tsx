@@ -83,7 +83,7 @@ export function MacMenuBar({
     THEME_OPTIONS.find((opt) => opt.id === themePreference)?.label ?? "Dark"
 
   return (
-    <header className="fixed top-0 inset-x-0 h-7 z-9998 mac-glass-bar border-b border-(--mac-separator) px-4 flex items-center justify-between text-xs text-(--mac-label) select-none">
+    <header className="fixed top-0 inset-x-0 h-7 z-9998 mac-glass-bar border-b border-(--mac-separator) px-4 flex items-center justify-between text-xs text-(--mac-label) mac-no-select">
       <div className="flex items-center gap-4 min-w-0">
         <button
           type="button"
