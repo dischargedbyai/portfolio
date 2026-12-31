@@ -1,507 +1,316 @@
 import { useCallback, useEffect, useState } from "react"
-import { AndroidAppsSection } from "./components/AndroidAppsSection"
-import { ContactSection } from "./components/ContactSection"
-import { ExperienceSection } from "./components/ExperienceSection"
-import { ExtensionsSection } from "./components/ExtensionsSection"
-import { GitHubIcon, MacAppIcon } from "./components/MacAppIcons"
-import { MacContextMenu } from "./components/MacContextMenu"
-import { MacDock } from "./components/MacDock"
-import { MacMenuBar, type ThemePreference } from "./components/MacMenuBar"
-import { MacWindow } from "./components/MacWindow"
-import { ProfileHeader } from "./components/ProfileHeader"
-import { ProjectsSection } from "./components/ProjectsSection"
-import { SettingsSection } from "./components/SettingsSection"
-import { SkillsSection } from "./components/SkillsSection"
+import { AsciiStage } from "./components/AsciiStage"
+import { TechIcon } from "./components/TechIcon"
 import { profileData } from "./data/profile"
-import { WALLPAPERS } from "./data/wallpapers"
-import { DOCK_ORDER, WINDOW_META, type WindowId } from "./data/windows"
 
-interface WindowState {
-  id: WindowId
-  x: number
-  y: number
-  zIndex: number
-  minimized: boolean
-  maximized: boolean
-}
-
-const STORAGE_KEYS = {
-  theme: "macos-theme",
-  wallpaperId: "macos-wallpaper-v2",
-  customImage: "macos-custom-image",
-  clock24h: "macos-clock-24h",
-}
-
-function readStorage(key: string, fallback: string): string {
-  try {
-    return window.localStorage.getItem(key) ?? fallback
-  } catch {
-    return fallback
-  }
-}
-
-function getCenteredPosition(id: WindowId) {
-  const meta = WINDOW_META[id]
-  if (typeof window === "undefined") {
-    return { x: meta.defaultX, y: meta.defaultY }
-  }
-  if (window.innerWidth < 768) {
-    return { x: 10, y: 40 }
-  }
-  const x = Math.max(
-    16,
-    Math.round((window.innerWidth - meta.defaultWidth) / 2),
-  )
-  const y = Math.min(meta.defaultY, Math.max(44, window.innerHeight - 480))
-  return { x, y }
+const SHORT_SUMMARIES: Record<string, string> = {
+  Clockedin: "Coding time tracker with language breakdowns.",
+  Unexpanse: "Personal expense tracker with analytics.",
+  Iconly: "Theme-aware developer SVG icon library.",
+  MoggKit: "Deterministic pixelated avatar URL generator.",
+  KagazKit: "Offline PDF, image, and document toolkit.",
+  FeedCut: "Native Android focus app to stop doomscrolling.",
+  "Unexpanse-apk": "Offline Android expense and budget tracker.",
+  Roll35: "Offline 35mm GPU film camera with 8 stocks.",
+  Strip: "Offline multi-slide carousel canvas maker.",
+  WakeLog: "Offline Android permission and wakeup auditor.",
+  "Unsafe Dark": "Matte black dark theme for VS Code.",
+  "ClockedIn Time Tracker": "VS Code coding time, streaks, and leaderboards.",
+  "PDF & Word Viewer": "Lightweight offline PDF and .docx viewer.",
 }
 
 export default function App() {
-  const [contextMenu, setContextMenu] = useState<{
-    x: number
-    y: number
-  } | null>(null)
-  const [themePreference, setThemePreference] = useState<ThemePreference>(
-    () => {
-      const saved = readStorage(STORAGE_KEYS.theme, "dark")
-      if (saved === "light" || saved === "dark" || saved === "system") {
-        return saved
-      }
-      return "dark"
-    },
-  )
-  const [systemDark, setSystemDark] = useState(() =>
-    typeof window !== "undefined"
-      ? window.matchMedia("(prefers-color-scheme: dark)").matches
-      : true,
-  )
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-color-scheme: dark)")
-    const onChange = (e: MediaQueryListEvent) => setSystemDark(e.matches)
-    mq.addEventListener("change", onChange)
-    return () => mq.removeEventListener("change", onChange)
-  }, [])
-
-  const theme: "dark" | "light" =
-    themePreference === "system"
-      ? systemDark
-        ? "dark"
-        : "light"
-      : themePreference
-
-  const [wallpaperId, setWallpaperId] = useState(() => {
-    const saved = readStorage(STORAGE_KEYS.wallpaperId, WALLPAPERS[0].id)
-    const valid =
-      saved === "custom-image" || WALLPAPERS.some((w) => w.id === saved)
-    return valid ? saved : WALLPAPERS[0].id
+  const [dark, setDark] = useState<boolean>(() => {
+    if (typeof window === "undefined") return true
+    const saved = window.localStorage.getItem("ascii-theme")
+    if (saved) return saved === "dark"
+    return true
   })
-  const [customImageUrl, setCustomImageUrl] = useState(() =>
-    readStorage(STORAGE_KEYS.customImage, ""),
-  )
-  const [use24HourClock, setUse24HourClock] = useState(
-    () => readStorage(STORAGE_KEYS.clock24h, "false") === "true",
-  )
-
-  const [topZ, setTopZ] = useState(10)
-  const [windows, setWindows] = useState<WindowState[]>(() => {
-    const pos = getCenteredPosition("about")
-    return [
-      {
-        id: "about",
-        x: pos.x,
-        y: pos.y,
-        zIndex: 10,
-        minimized: false,
-        maximized: false,
-      },
-    ]
-  })
+  const [copied, setCopied] = useState(false)
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme
+    const root = document.documentElement
+    root.classList.toggle("dark", dark)
+    window.localStorage.setItem("ascii-theme", dark ? "dark" : "light")
+  }, [dark])
+
+  const handleCopyEmail = useCallback(async () => {
     try {
-      window.localStorage.setItem(STORAGE_KEYS.theme, themePreference)
+      await navigator.clipboard.writeText(profileData.email)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1800)
     } catch {
-      // ignore storage errors
-    }
-  }, [theme, themePreference])
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_KEYS.wallpaperId, wallpaperId)
-    } catch {
-      // ignore storage errors
-    }
-  }, [wallpaperId])
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(
-        STORAGE_KEYS.clock24h,
-        String(use24HourClock),
-      )
-    } catch {
-      // ignore storage errors
-    }
-  }, [use24HourClock])
-
-  const githubUrl =
-    profileData.socialLinks.find((link) => link.name === "GitHub")?.url ??
-    "https://github.com/dischargedbyai"
-
-  const openWindow = useCallback(
-    (id: WindowId) => {
-      const nextZ = topZ + 1
-      setTopZ(nextZ)
-
-      setWindows((prev) => {
-        const existing = prev.find((w) => w.id === id)
-        if (existing) {
-          return prev.map((w) =>
-            w.id === id ? { ...w, minimized: false, zIndex: nextZ } : w,
-          )
-        }
-        const pos = getCenteredPosition(id)
-        const offset = (prev.length % 5) * 20
-        return [
-          ...prev,
-          {
-            id,
-            x: Math.min(pos.x + offset, Math.max(10, window.innerWidth - 340)),
-            y: Math.min(pos.y + offset, Math.max(36, window.innerHeight - 280)),
-            zIndex: nextZ,
-            minimized: false,
-            maximized: false,
-          },
-        ]
-      })
-    },
-    [topZ],
-  )
-
-  const focusWindow = useCallback(
-    (id: WindowId) => {
-      const nextZ = topZ + 1
-      setTopZ(nextZ)
-      setWindows((prev) =>
-        prev.map((w) => (w.id === id ? { ...w, zIndex: nextZ } : w)),
-      )
-    },
-    [topZ],
-  )
-
-  const moveWindow = useCallback((id: WindowId, x: number, y: number) => {
-    setWindows((prev) => prev.map((w) => (w.id === id ? { ...w, x, y } : w)))
-  }, [])
-
-  const minimizeWindow = useCallback((id: WindowId) => {
-    setWindows((prev) =>
-      prev.map((w) => (w.id === id ? { ...w, minimized: true } : w)),
-    )
-  }, [])
-
-  const toggleMaximizeWindow = useCallback(
-    (id: WindowId) => {
-      const nextZ = topZ + 1
-      setTopZ(nextZ)
-      setWindows((prev) =>
-        prev.map((w) =>
-          w.id === id ? { ...w, maximized: !w.maximized, zIndex: nextZ } : w,
-        ),
-      )
-    },
-    [topZ],
-  )
-
-  const closeWindow = useCallback((id: WindowId) => {
-    setWindows((prev) => prev.filter((w) => w.id !== id))
-  }, [])
-
-  const arrangeWindows = useCallback(() => {
-    setWindows((prev) =>
-      prev.map((w, idx) => ({
-        ...w,
-        minimized: false,
-        maximized: false,
-        x: Math.min(
-          100 + idx * 28,
-          Math.max(10, window.innerWidth - WINDOW_META[w.id].defaultWidth - 16),
-        ),
-        y: Math.min(48 + idx * 28, Math.max(36, window.innerHeight - 280)),
-      })),
-    )
-  }, [])
-
-  const closeAllWindows = useCallback(() => {
-    setWindows([])
-  }, [])
-
-  const nextWallpaper = useCallback(() => {
-    const idx = WALLPAPERS.findIndex((w) => w.id === wallpaperId)
-    const next = WALLPAPERS[(idx + 1) % WALLPAPERS.length]
-    if (next) setWallpaperId(next.id)
-  }, [wallpaperId])
-
-  const handleUploadCustomImage = useCallback((dataUrl: string) => {
-    setCustomImageUrl(dataUrl)
-    setWallpaperId("custom-image")
-    try {
-      window.localStorage.setItem(STORAGE_KEYS.customImage, dataUrl)
-    } catch {
-      // ignore quota errors for large custom images
+      window.location.href = `mailto:${profileData.email}`
     }
   }, [])
-
-  const toggleTheme = useCallback(() => {
-    setThemePreference((prev) =>
-      prev === "dark" || (prev === "system" && systemDark) ? "light" : "dark",
-    )
-  }, [systemDark])
-
-  const resetDesktop = useCallback(() => {
-    setThemePreference("dark")
-    setWallpaperId(WALLPAPERS[0].id)
-    setCustomImageUrl("")
-    setUse24HourClock(false)
-    try {
-      window.localStorage.removeItem(STORAGE_KEYS.customImage)
-      window.localStorage.removeItem(STORAGE_KEYS.wallpaperId)
-    } catch {
-      // ignore storage errors
-    }
-    const pos = getCenteredPosition("about")
-    setTopZ(10)
-    setWindows([
-      {
-        id: "about",
-        x: pos.x,
-        y: pos.y,
-        zIndex: 10,
-        minimized: false,
-        maximized: false,
-      },
-    ])
-  }, [])
-
-  const activeWindow =
-    windows
-      .filter((w) => !w.minimized)
-      .sort((a, b) => b.zIndex - a.zIndex)[0]?.id ?? null
-
-  const handleDockClick = useCallback(
-    (id: WindowId) => {
-      const target = windows.find((w) => w.id === id)
-      if (!target) {
-        openWindow(id)
-        return
-      }
-      if (target.minimized || activeWindow !== id) {
-        openWindow(id)
-      } else {
-        minimizeWindow(id)
-      }
-    },
-    [activeWindow, minimizeWindow, openWindow, windows],
-  )
-
-  const activePreset = WALLPAPERS.find((w) => w.id === wallpaperId)
-  const wallpaperSrc =
-    wallpaperId === "custom-image" && customImageUrl
-      ? customImageUrl
-      : (activePreset?.src ?? WALLPAPERS[0].src)
-
-  function renderWindowContent(id: WindowId) {
-    switch (id) {
-      case "about":
-        return (
-          <ProfileHeader
-            name={profileData.name}
-            whoami={profileData.whoami}
-            about={profileData.about}
-            imageUrl={profileData.imageUrl}
-            email={profileData.email}
-            onOpenWindow={openWindow}
-          />
-        )
-      case "projects":
-        return <ProjectsSection projects={profileData.projects} />
-      case "android":
-        return <AndroidAppsSection apps={profileData.androidApps} />
-      case "extensions":
-        return <ExtensionsSection extensions={profileData.vsCodeExtensions} />
-      case "experience":
-        return <ExperienceSection experience={profileData.experience} />
-      case "skills":
-        return <SkillsSection skills={profileData.skills} />
-      case "contact":
-        return (
-          <ContactSection
-            email={profileData.email}
-            socialLinks={profileData.socialLinks}
-          />
-        )
-      case "settings":
-        return (
-          <SettingsSection
-            theme={theme}
-            themePreference={themePreference}
-            wallpaperId={wallpaperId}
-            customImageUrl={customImageUrl}
-            use24HourClock={use24HourClock}
-            onSelectTheme={setThemePreference}
-            onSelectWallpaper={setWallpaperId}
-            onUploadCustomImage={handleUploadCustomImage}
-            onToggle24HourClock={() => setUse24HourClock((prev) => !prev)}
-            onResetDesktop={resetDesktop}
-          />
-        )
-    }
-  }
 
   return (
-    <div
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) setContextMenu(null)
-      }}
-      onContextMenu={(e) => {
-        const target = e.target as HTMLElement
-        if (target.closest("header, nav, [role='menu']")) {
-          e.preventDefault()
-          setContextMenu(null)
-          return
-        }
-        if (target.closest('[role="dialog"]')) {
-          return
-        }
-        e.preventDefault()
-        window.getSelection()?.removeAllRanges()
-        setContextMenu({ x: e.clientX, y: e.clientY })
-      }}
-      className="relative h-dvh w-screen overflow-hidden mac-no-select"
-    >
-      {/* Resolution-Independent SVG Wallpaper Layer */}
-      <img
-        src={wallpaperSrc}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 h-full w-full object-cover select-none"
-      />
-      <div
-        aria-hidden="true"
-        style={{ backgroundColor: "var(--mac-scrim)" }}
-        className="pointer-events-none fixed inset-0 z-0 transition-colors duration-300"
-      />
-
-      {/* Top macOS Menu Bar */}
-      <MacMenuBar
-        name={profileData.name}
-        avatarUrl={profileData.imageUrl}
-        activeWindow={activeWindow}
-        themePreference={themePreference}
-        use24HourClock={use24HourClock}
-        onOpenWindow={openWindow}
-        onArrangeWindows={arrangeWindows}
-        onNextWallpaper={nextWallpaper}
-        onSelectTheme={setThemePreference}
-      />
-
-      {/* Mobile Home Screen App Grid (Dock is hidden on mobile) */}
-      <div
-        aria-label="Desktop apps"
-        className={`md:hidden relative z-10 h-full overflow-y-auto pt-12 pb-8 px-4 mac-no-select transition-opacity duration-200 ${
-          activeWindow ? "opacity-20 pointer-events-none" : "opacity-100"
-        }`}
-      >
-        <div className="grid grid-cols-4 gap-x-3 gap-y-5 max-w-sm mx-auto">
-          {DOCK_ORDER.map((id) => {
-            const meta = WINDOW_META[id]
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => openWindow(id)}
-                className="flex flex-col items-center gap-1.5 active:scale-95 transition-transform cursor-pointer focus:outline-none mac-no-select"
-              >
-                <MacAppIcon id={id} className="w-13 h-13" />
-                <span className="text-[11px] font-medium text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] text-center leading-tight">
-                  {meta.label}
-                </span>
-              </button>
-            )
-          })}
-
-          <a
-            href={githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            draggable={false}
-            className="flex flex-col items-center gap-1.5 active:scale-95 transition-transform mac-no-select"
-          >
-            <div className="w-13 h-13 rounded-[22%] bg-linear-to-b from-neutral-700 to-neutral-900 border border-white/15 shadow-[0_4px_12px_rgba(0,0,0,0.35)] flex items-center justify-center text-white">
-              <GitHubIcon className="w-6 h-6" />
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
+      <main className="mx-auto max-w-[720px] px-6 pt-8 pb-16 sm:pt-12 sm:pb-20">
+        {/* Header & Intro */}
+        <header className="animate-enter" style={{ animationDelay: "0ms" }}>
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5">
+              <img
+                src={profileData.imageUrl}
+                alt={profileData.name}
+                width={40}
+                height={40}
+                className="h-10 w-10 rounded-md object-cover"
+              />
+              <div>
+                <h1 className="text-[22px] leading-snug font-semibold tracking-[-0.02em] text-[var(--fg)] sm:text-[24px]">
+                  {profileData.name}
+                </h1>
+                <p className="font-mono text-[12.5px] leading-snug text-[var(--fg-subtle)]">
+                  @unsafezero
+                </p>
+              </div>
             </div>
-            <span className="text-[11px] font-medium text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)] text-center leading-tight">
-              GitHub
-            </span>
-          </a>
-        </div>
-      </div>
 
-      {/* Open Windows */}
-      <main aria-label="Desktop workspace" className="relative z-20">
-        {windows
-          .filter((w) => !w.minimized)
-          .map((win) => {
-            const meta = WINDOW_META[win.id]
-            return (
-              <MacWindow
-                key={win.id}
-                title={meta.title}
-                x={win.x}
-                y={win.y}
-                width={meta.defaultWidth}
-                zIndex={win.zIndex}
-                isActive={activeWindow === win.id}
-                isMaximized={win.maximized}
-                onFocus={() => focusWindow(win.id)}
-                onMove={(x, y) => moveWindow(win.id, x, y)}
-                onMinimize={() => minimizeWindow(win.id)}
-                onToggleMaximize={() => toggleMaximizeWindow(win.id)}
-                onClose={() => closeWindow(win.id)}
+            <button
+              type="button"
+              onClick={() => setDark((prev) => !prev)}
+              className="cursor-pointer font-mono text-[12px] text-[var(--fg-subtle)] transition-colors hover:text-[var(--fg)]"
+            >
+              [{dark ? "light" : "dark"}]
+            </button>
+          </div>
+
+          <p className="mt-6 text-[15px] leading-[1.68] text-[var(--fg-muted)]">
+            Software Engineer building software that works cleanly and
+            efficiently across web apps, offline Android tools, and VS Code
+            extensions.
+          </p>
+
+          {/* Single borderless interactive ASCII canvas */}
+          <AsciiStage dark={dark} />
+        </header>
+
+        {/* Web */}
+        <section
+          aria-label="Web"
+          className="animate-enter mt-14"
+          style={{ animationDelay: "60ms" }}
+        >
+          <h2 className="mb-3.5 text-[20px] font-medium tracking-[-0.02em] text-[var(--fg)] sm:text-[21px]">
+            Web projects
+          </h2>
+
+          <div className="flex flex-col gap-0.5">
+            {profileData.projects.map((project) => (
+              <a
+                key={project.name}
+                href={project.links[0]?.url}
+                target="_blank"
+                rel="noreferrer"
+                className="hover-card-row -mx-3 flex flex-col justify-between gap-1 px-3 py-2.5 sm:flex-row sm:items-baseline sm:gap-6"
               >
-                {renderWindowContent(win.id)}
-              </MacWindow>
-            )
-          })}
+                <span className="shrink-0 font-mono text-[14px] font-medium tracking-[-0.005em] text-[var(--fg)]">
+                  {project.name}
+                </span>
+                <span className="text-[13.5px] text-[var(--fg-muted)] sm:text-right">
+                  {SHORT_SUMMARIES[project.name] ?? project.description}
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        {/* Android apps */}
+        <section
+          aria-label="Android apps"
+          className="animate-enter mt-14"
+          style={{ animationDelay: "100ms" }}
+        >
+          <h2 className="mb-3.5 text-[20px] font-medium tracking-[-0.02em] text-[var(--fg)] sm:text-[21px]">
+            Android apps
+          </h2>
+
+          <div className="flex flex-col gap-0.5">
+            {profileData.androidApps.map((app) => {
+              const summaryKey =
+                app.name === "Unexpanse" ? "Unexpanse-apk" : app.name
+              return (
+                <a
+                  key={app.name}
+                  href={app.downloadUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover-card-row -mx-3 flex flex-col justify-between gap-1 px-3 py-2.5 sm:flex-row sm:items-baseline sm:gap-6"
+                >
+                  <span className="shrink-0 font-mono text-[14px] font-medium tracking-[-0.005em] text-[var(--fg)]">
+                    {app.name}
+                  </span>
+                  <span className="text-[13.5px] text-[var(--fg-muted)] sm:text-right">
+                    {SHORT_SUMMARIES[summaryKey] ?? app.description}
+                  </span>
+                </a>
+              )
+            })}
+          </div>
+        </section>
+
+        {/* VS Code extensions */}
+        <section
+          aria-label="VS Code extensions"
+          className="animate-enter mt-14"
+          style={{ animationDelay: "140ms" }}
+        >
+          <h2 className="mb-3.5 text-[20px] font-medium tracking-[-0.02em] text-[var(--fg)] sm:text-[21px]">
+            VS Code extensions
+          </h2>
+
+          <div className="flex flex-col gap-0.5">
+            {profileData.vsCodeExtensions.map((ext) => (
+              <a
+                key={ext.name}
+                href={ext.links[0]?.url}
+                target="_blank"
+                rel="noreferrer"
+                className="hover-card-row -mx-3 flex flex-col justify-between gap-1 px-3 py-2.5 sm:flex-row sm:items-baseline sm:gap-6"
+              >
+                <span className="shrink-0 font-mono text-[14px] font-medium tracking-[-0.005em] text-[var(--fg)]">
+                  {ext.name}
+                </span>
+                <span className="text-[13.5px] text-[var(--fg-muted)] sm:text-right">
+                  {SHORT_SUMMARIES[ext.name] ?? ext.description}
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        {/* Work experience timeline */}
+        <section
+          aria-label="Work experience"
+          className="animate-enter mt-14"
+          style={{ animationDelay: "180ms" }}
+        >
+          <h2 className="mb-4 text-[20px] font-medium tracking-[-0.02em] text-[var(--fg)] sm:text-[21px]">
+            Work experience
+          </h2>
+
+          <ol className="flex flex-col">
+            {profileData.experience.map((exp, idx) => {
+              const isCurrent = exp.period.toLowerCase().includes("present")
+              const isLast = idx === profileData.experience.length - 1
+              return (
+                <li
+                  key={`${exp.company}-${exp.role}`}
+                  className="flex gap-4"
+                >
+                  {/* Pixel-aligned timeline rail */}
+                  <div className="flex flex-col items-center pt-3.5">
+                    <span
+                      aria-hidden="true"
+                      className={`h-2.5 w-2.5 shrink-0 rounded-full ${
+                        isCurrent
+                          ? "bg-[var(--fg)]"
+                          : "bg-[var(--fg-subtle)] opacity-55"
+                      }`}
+                    />
+                    {!isLast && (
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 w-px flex-1 bg-[var(--card-border)]"
+                      />
+                    )}
+                  </div>
+
+                  {/* Timeline entry */}
+                  <div
+                    className={`hover-card-row flex-1 px-3 py-2.5 ${
+                      isLast ? "" : "mb-2"
+                    }`}
+                  >
+                    <div className="flex flex-col justify-between gap-0.5 sm:flex-row sm:items-baseline sm:gap-4">
+                      <span className="text-[14.5px] font-medium text-[var(--fg)]">
+                        {exp.role}
+                      </span>
+                      <span className="font-mono text-[12px] text-[var(--fg-subtle)]">
+                        {exp.period}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 font-mono text-[13px] text-[var(--fg-muted)]">
+                      {exp.company}
+                    </p>
+                  </div>
+                </li>
+              )
+            })}
+          </ol>
+        </section>
+
+        {/* Tech stack */}
+        <section
+          aria-label="Tech stack"
+          className="animate-enter mt-14"
+          style={{ animationDelay: "220ms" }}
+        >
+          <h2 className="mb-4 text-[20px] font-medium tracking-[-0.02em] text-[var(--fg)] sm:text-[21px]">
+            Tech stack
+          </h2>
+
+          <div className="flex flex-wrap gap-2">
+            {profileData.skills.map((skill) => (
+              <div
+                key={skill}
+                className="gd-card inline-flex items-center gap-2 !rounded-md px-3 py-1.5 text-[13px] text-[var(--fg-muted)]"
+              >
+                <TechIcon name={skill} className="h-3.5 w-3.5" />
+                <span>{skill}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Connect */}
+        <section
+          aria-label="Connect"
+          className="animate-enter mt-14"
+          style={{ animationDelay: "260ms" }}
+        >
+          <h2 className="mb-3 text-[20px] font-medium tracking-[-0.02em] text-[var(--fg)] sm:text-[21px]">
+            Get in touch
+          </h2>
+          <p className="text-[14px] leading-[1.8] text-[var(--fg-muted)]">
+            Reach me at{" "}
+            <a
+              href={`mailto:${profileData.email}`}
+              className="editorial-link"
+            >
+              {profileData.email}
+            </a>{" "}
+            (
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="editorial-link cursor-pointer font-mono text-[12.5px]"
+            >
+              {copied ? "copied" : "copy"}
+            </button>
+            ), or find me on{" "}
+            {profileData.socialLinks.map((social, idx) => {
+              const isLast = idx === profileData.socialLinks.length - 1
+              const isSecondLast = idx === profileData.socialLinks.length - 2
+              return (
+                <span key={social.name}>
+                  <a
+                    href={social.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="editorial-link"
+                  >
+                    {social.name}
+                  </a>
+                  {isLast ? "." : isSecondLast ? ", and " : ", "}
+                </span>
+              )
+            })}
+          </p>
+        </section>
       </main>
-
-      {/* Right-Click Context Menu */}
-      {contextMenu && (
-        <MacContextMenu
-          x={contextMenu.x}
-          y={contextMenu.y}
-          theme={theme}
-          onClose={() => setContextMenu(null)}
-          onOpenAbout={() => openWindow("about")}
-          onNextWallpaper={nextWallpaper}
-          onToggleTheme={toggleTheme}
-          onArrangeWindows={arrangeWindows}
-          onCloseAllWindows={closeAllWindows}
-          onOpenSettings={() => openWindow("settings")}
-        />
-      )}
-
-      {/* Floating Glass Dock */}
-      <MacDock
-        openWindows={windows.map((w) => ({
-          id: w.id,
-          minimized: w.minimized,
-        }))}
-        profile={profileData}
-        githubUrl={githubUrl}
-        onDockClick={handleDockClick}
-      />
     </div>
   )
 }

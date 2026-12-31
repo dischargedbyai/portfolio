@@ -1,118 +1,120 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --animate-window-in: window-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
-
-  @keyframes window-in {
-    from {
-      opacity: 0;
-      scale: 0.96;
-    }
-    to {
-      opacity: 1;
-      scale: 1;
-    }
-  }
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", "SFMono-Regular", Menlo, monospace;
 }
 
-/* Official Apple macOS Human Interface Guidelines semantic system tokens */
-:root,
-[data-theme="dark"] {
-  color-scheme: dark;
-  --mac-label: rgba(255, 255, 255, 0.88);
-  --mac-label-strong: #ffffff;
-  --mac-secondary-label: rgba(255, 255, 255, 0.58);
-  --mac-tertiary-label: rgba(255, 255, 255, 0.38);
-  --mac-window-bg: rgba(24, 24, 27, 0.94);
-  --mac-menubar-bg: rgba(20, 20, 22, 0.84);
-  --mac-dock-bg: rgba(26, 26, 28, 0.82);
-  --mac-menu-bg: rgba(32, 32, 35, 0.95);
-  --mac-control-bg: rgba(255, 255, 255, 0.08);
-  --mac-control-hover: rgba(255, 255, 255, 0.15);
-  --mac-separator: rgba(255, 255, 255, 0.12);
-  --mac-border-strong: rgba(255, 255, 255, 0.24);
-  --mac-accent: #0a84ff;
-  --mac-cta-bg: #ffffff;
-  --mac-cta-fg: #1d1d1f;
-  --mac-dot: rgba(255, 255, 255, 0.9);
-  --mac-scrim: rgba(0, 0, 0, 0.14);
-  --mac-shadow-active: 0 28px 70px rgba(0, 0, 0, 0.62);
-  --mac-shadow-inactive: 0 14px 36px rgba(0, 0, 0, 0.4);
+/* Exact getdesign.md surface and border palette */
+:root {
+  --bg: #ffffff;
+  --card-bg: #fafaf9;
+  --card-bg-hover: #f4f4f2;
+  --card-border: #ecece9;
+  --card-border-hover: #d4d4d0;
+  --fg: #171717;
+  --fg-muted: #525250;
+  --fg-subtle: #747472;
+  --accent: #171717;
+  --link-underline: #d4d4d1;
+  --link-underline-hover: #171717;
 }
 
-[data-theme="light"] {
-  color-scheme: light;
-  --mac-label: rgba(0, 0, 0, 0.85);
-  --mac-label-strong: #1d1d1f;
-  --mac-secondary-label: rgba(0, 0, 0, 0.58);
-  --mac-tertiary-label: rgba(0, 0, 0, 0.4);
-  --mac-window-bg: rgba(246, 246, 248, 0.94);
-  --mac-menubar-bg: rgba(246, 246, 248, 0.86);
-  --mac-dock-bg: rgba(246, 246, 248, 0.82);
-  --mac-menu-bg: rgba(246, 246, 248, 0.95);
-  --mac-control-bg: rgba(0, 0, 0, 0.05);
-  --mac-control-hover: rgba(0, 0, 0, 0.1);
-  --mac-separator: rgba(0, 0, 0, 0.1);
-  --mac-border-strong: rgba(0, 0, 0, 0.2);
-  --mac-accent: #007aff;
-  --mac-cta-bg: #007aff;
-  --mac-cta-fg: #ffffff;
-  --mac-dot: rgba(0, 0, 0, 0.72);
-  --mac-scrim: rgba(255, 255, 255, 0.04);
-  --mac-shadow-active: 0 24px 60px rgba(0, 0, 0, 0.24);
-  --mac-shadow-inactive: 0 12px 30px rgba(0, 0, 0, 0.14);
+.dark {
+  --bg: #0a0a0a;
+  --card-bg: #141414;
+  --card-bg-hover: #1c1c1c;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-border-hover: #333333;
+  --fg: #f5f5f5;
+  --fg-muted: #a3a3a3;
+  --fg-subtle: #737373;
+  --accent: #f5f5f5;
+  --link-underline: #333333;
+  --link-underline-hover: #f5f5f5;
 }
 
 @layer base {
-  html,
-  body {
-    margin: 0;
-    padding: 0;
-    background-color: #0c131d;
-    color: var(--mac-label);
+  html {
+    background-color: var(--bg);
+    color: var(--fg);
     font-family: var(--font-sans);
-    overflow: hidden;
-    scrollbar-width: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
-  ::-webkit-scrollbar {
-    display: none;
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    transition:
+      background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+      color 150ms cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  :focus-visible {
-    outline: 2px solid var(--mac-accent);
-    outline-offset: 1px;
+  ::selection {
+    background-color: var(--fg);
+    color: var(--bg);
   }
 }
 
-.mac-glass {
-  background-color: var(--mac-window-bg);
-  -webkit-backdrop-filter: blur(10px) saturate(115%);
-  backdrop-filter: blur(10px) saturate(115%);
+/* Flat borderless card style */
+.gd-card {
+  background-color: var(--card-bg);
+  border: 0;
+  border-radius: 16px;
+  box-shadow: none;
+  transition:
+    color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.mac-glass-bar {
-  background-color: var(--mac-menubar-bg);
-  -webkit-backdrop-filter: blur(10px) saturate(115%);
-  backdrop-filter: blur(10px) saturate(115%);
+.gd-card:hover {
+  background-color: var(--card-bg-hover);
 }
 
-.mac-glass-dock {
-  background-color: var(--mac-dock-bg);
-  -webkit-backdrop-filter: blur(12px) saturate(120%);
-  backdrop-filter: blur(12px) saturate(120%);
+/* Simple at rest, borderless card-shaped highlight with subtle padding on hover */
+.hover-card-row {
+  border: 0;
+  border-radius: 12px;
+  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.mac-glass-menu {
-  background-color: var(--mac-menu-bg);
-  -webkit-backdrop-filter: blur(12px) saturate(120%);
-  backdrop-filter: blur(12px) saturate(120%);
+.hover-card-row:hover {
+  background-color: var(--card-bg);
 }
 
-@utility mac-no-select {
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
+.editorial-link {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms ease, color 150ms ease;
+}
+
+.editorial-link:hover {
+  text-decoration-color: var(--link-underline-hover);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: enter 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter {
+    animation: none;
+  }
 }
